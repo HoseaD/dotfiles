@@ -1,3 +1,6 @@
+#!/bin/bash
+
 sketchybar --add item volume right \
            --set volume script="$PLUGIN_DIR/volume.sh" \
-           --subscribe volume volume_change \
+                       click_script="$PLUGIN_DIR/volume_click.sh" \
+           --subscribe volume volume_change

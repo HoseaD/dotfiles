@@ -1,10 +1,14 @@
 #!/bin/bash
 
-CORE_COUNT=$(sysctl -n machdep.cpu.thread_count)
-CPU_INFO=$(ps -eo pcpu,user)
-CPU_SYS=$(echo "$CPU_INFO" | grep -v $(whoami) | sed "s/[^ 0-9\.]//g" | awk "{sum+=\$1} END {print sum/(100.0 * $CORE_COUNT)}")
-CPU_USER=$(echo "$CPU_INFO" | grep $(whoami) | sed "s/[^ 0-9\.]//g" | awk "{sum+=\$1} END {print sum/(100.0 * $CORE_COUNT)}")
+source "$CONFIG_DIR/colors.sh"
 
-CPU_PERCENT="$(echo "$CPU_SYS $CPU_USER" | awk '{printf "%.0f\n", ($1 + $2)*100}')"
+# Single-pass CPU sample: user + sys from the last CPU line of a 2-sample top
+USAGE="$(top -l 2 -n 0 -F -R | awk '/^CPU/ { u=$3; s=$5 } END { gsub("%","",u); gsub("%","",s); printf "%.0f", u + s }')"
 
-sketchybar --set $NAME label="$CPU_PERCENT%"
+if [ "$USAGE" -ge 70 ]; then
+  COLOR=$WARN_COLOR
+else
+  COLOR=$WHITE
+fi
+
+sketchybar --set "$NAME" label="${USAGE}%" icon.color=$COLOR

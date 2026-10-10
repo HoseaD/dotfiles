@@ -6,29 +6,40 @@ PLUGIN_DIR="$CONFIG_DIR/plugins"
 ITEM_DIR="$CONFIG_DIR/items"
 
 ##### Bar Appearance #####
-sketchybar --bar height=32        \
-                 blur_radius=30   \
-                 position=top     \
-                 sticky=off       \
-                 padding_left=10  \
-                 padding_right=10 \
+# NOTE: topmost must stay OFF. With it on, the bar covers the screen-top hot
+# zone that reveals the auto-hidden native menu bar (System Settings > Desktop
+# & Dock > Menu Bar), making the Apple menu unreachable. The floating pill
+# sits below that reveal zone (native menu bar = 24px when revealed).
+sketchybar --bar height=32         \
+                 blur_radius=0      \
+                 position=top        \
+                 sticky=on          \
+                 topmost=off         \
+                 shadow=on           \
+                 corner_radius=12    \
+                 margin=8            \
+                 y_offset=6          \
+                 padding_left=6      \
+                 padding_right=6     \
                  color=$BAR_COLOR
 
 
 ##### Changing Defaults #####
 sketchybar --default icon.font="SF Pro:Regular:15.0"  \
-                     icon.color=$WHITE                 \
-                     label.font="SF Pro:Semibold:15.0" \
-                     label.color=$WHITE                \
-                     background.color=$ITEM_BG_COLOR       \
-                     background.corner_radius=5            \
-                     background.height=24                  \
-                     padding_left=5                        \
-                     padding_right=5                       \
-                     label.padding_left=4                  \
-                     label.padding_right=10                \
-                     icon.padding_left=10                  \
-                     icon.padding_right=4
+                      icon.color=$WHITE                 \
+                      label.font="SF Pro:Regular:14.0"  \
+                      label.color=$WHITE                \
+                      background.color=$ITEM_BG_COLOR       \
+                      background.corner_radius=6            \
+                      background.border_width=1             \
+                      background.border_color=$ITEM_BORDER_COLOR \
+                      background.height=24                  \
+                      padding_left=5                        \
+                      padding_right=5                       \
+                      label.padding_left=4                  \
+                      label.padding_right=10                \
+                      icon.padding_left=10                  \
+                      icon.padding_right=4
 
 
 ##### Adding Left Items #####
@@ -42,11 +53,11 @@ source $ITEM_DIR/media.sh
 
 ##### Adding Right Items #####
 source $ITEM_DIR/calendar.sh
-# source $ITEM_DIR/clock.sh
 source $ITEM_DIR/volume.sh
 source $ITEM_DIR/battery.sh
 source $ITEM_DIR/cpu.sh
 source $ITEM_DIR/memory.sh
 
-##### Force all scripts to run the first time (never do this in a script) #####
+##### Update every item once so scripts run their first time #####
+##### (never do this inside a script)                            #####
 sketchybar --update

@@ -1156,6 +1156,13 @@ function icon_map() {
 }
 ### END-OF-ICON-MAP
 
-icon_map "$1"
-
-echo "$icon_result"
+# Reads app names on stdin (one per line) and prints their icons on one line:
+#   printf '%s\n' "Safari" "Visual Studio Code" | icon_map.sh
+# Names may contain spaces; unknown apps map to :default:
+while IFS= read -r app
+do
+  [ -n "$app" ] || continue
+  icon_map "$app"
+  echo -n " $icon_result"
+done
+echo
