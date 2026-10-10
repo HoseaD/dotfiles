@@ -10,17 +10,17 @@ ITEM_DIR="$CONFIG_DIR/items"
 # zone that reveals the auto-hidden native menu bar (System Settings > Desktop
 # & Dock > Menu Bar), making the Apple menu unreachable. The floating pill
 # sits below that reveal zone (native menu bar = 24px when revealed).
-sketchybar --bar height=32         \
+sketchybar --bar height=25        \
                  blur_radius=0      \
                  position=top        \
                  sticky=on          \
                  topmost=off         \
                  shadow=on           \
-                 corner_radius=12    \
+                 corner_radius=10   \
                  margin=8            \
-                 y_offset=6          \
-                 padding_left=6      \
-                 padding_right=6     \
+                 y_offset=5          \
+                 padding_left=3      \
+                 padding_right=3     \
                  color=$BAR_COLOR
 
 
@@ -29,11 +29,10 @@ sketchybar --default icon.font="SF Pro:Regular:15.0"  \
                       icon.color=$WHITE                 \
                       label.font="SF Pro:Regular:14.0"  \
                       label.color=$WHITE                \
-                      background.color=$ITEM_BG_COLOR       \
                       background.corner_radius=6            \
                       background.border_width=1             \
                       background.border_color=$ITEM_BORDER_COLOR \
-                      background.height=24                  \
+                      background.height=18                  \
                       padding_left=5                        \
                       padding_right=5                       \
                       label.padding_left=4                  \
