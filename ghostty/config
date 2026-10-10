@@ -11,7 +11,7 @@ window-padding-x = 4,2
 # keybind = unconsumed:ctrl+k=goto_split:top
 # keybind = unconsumed:ctrl+l=goto_split:right
 
-keybind = global:option+period=toggle_quick_terminal
+# keybind = global:option+period=toggle_quick_terminal
 
 quick-terminal-size = 25%
 
