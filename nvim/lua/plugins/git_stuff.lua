@@ -179,16 +179,23 @@ local function diffview_quit()
     end
 end
 
+-- `\` toggles diffview's file panel here instead of Neo-tree (buffer-local
+-- maps shadow the global `\` only inside diffview).
+local diffview_actions = require("diffview.actions")
+
 require("diffview").setup({
     keymaps = {
         view = {
             { "n", "q", diffview_quit, { desc = "Close the diff view" } },
+            { "n", "\\", diffview_actions.toggle_files, { desc = "Toggle the file panel" } },
         },
         file_panel = {
             { "n", "q", diffview_quit, { desc = "Close the diff view" } },
+            { "n", "\\", diffview_actions.toggle_files, { desc = "Toggle the file panel" } },
         },
         file_history_panel = {
             { "n", "q", diffview_quit, { desc = "Close the diff view" } },
+            { "n", "\\", diffview_actions.toggle_files, { desc = "Toggle the file panel" } },
         },
     },
 })
@@ -203,7 +210,9 @@ vim.keymap.set("n", "<leader>cL", "<cmd>DiffviewFileHistory<cr>", { desc = "[C]h
 require("hunk").setup({})
 
 -- 4. Jujutsu: :J <subcommand> passthrough wrappers
-require("jj").setup({})
+require("jj").setup({
+    diff = { backend = "diffview" },
+})
 local jj_cmd = require("jj.cmd").j
 
 vim.keymap.set("n", "<leader>jd", function()
