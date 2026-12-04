@@ -19,11 +19,14 @@ vim.api.nvim_create_autocmd("LspAttach", {
             require("mini.extra").pickers.lsp({ scope = "definition" })
         end, "[G]oto [D]efinition")
 
-        map("gr", function()
+        -- Override Neovim's built-in grr/gri with pickers. Mapping a bare `gr`
+        -- would make every gr* key wait for timeoutlen. Built-ins still
+        -- available: grn (rename), gra (code action), grt (type definition).
+        map("grr", function()
             require("mini.extra").pickers.lsp({ scope = "references" })
         end, "[G]oto [R]eferences")
 
-        map("gI", function()
+        map("gri", function()
             require("mini.extra").pickers.lsp({ scope = "implementation" })
         end, "[G]oto [I]mplementation")
 
@@ -42,6 +45,13 @@ vim.api.nvim_create_autocmd("LspAttach", {
         map("K", vim.lsp.buf.hover, "Hover Documentation")
 
         map("<leader>rn", vim.lsp.buf.rename, "Rename")
+
+        vim.keymap.set(
+            { "n", "x" },
+            "<leader>ca",
+            vim.lsp.buf.code_action,
+            { buffer = event.buf, desc = "LSP: [C]ode [A]ction" }
+        )
     end,
 })
 
