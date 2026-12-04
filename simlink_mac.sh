@@ -12,5 +12,5 @@ ln -s ~/dotfiles/yazi ~/.config/yazi
 
 # Window Manager
 ln -s ~/dotfiles/yabai ~/.config/yabai
-ln -s ~/dotfiles/skhd ~/.config/skhd
+ln -s ~/dotfiles/shell/mac/zshrc ~/.config/skhd
 
