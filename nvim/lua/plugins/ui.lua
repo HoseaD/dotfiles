@@ -66,6 +66,7 @@ require("mini.indentscope").setup({
 
 -- Disable indentscope for certain filetypes so it doesn't draw lines in file explorers
 vim.api.nvim_create_autocmd("FileType", {
+    group = vim.api.nvim_create_augroup("indentscope-disable", { clear = true }),
     pattern = { "neo-tree", "lazygit", "fidget", "mason" },
     callback = function()
         vim.b.miniindentscope_disable = true

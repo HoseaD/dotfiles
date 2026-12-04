@@ -34,7 +34,6 @@ vim.pack.add({
     -- Add mini.pick and mini.extra (for LSP pickers)
     "https://github.com/echasnovski/mini.pick",
     "https://github.com/echasnovski/mini.extra",
-    "https://github.com/echasnovski/mini.icons",
     "https://github.com/echasnovski/mini.pairs",
 
     -- Add which-key
