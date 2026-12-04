@@ -97,9 +97,14 @@ require("mason-tool-installer").setup({
         "clangd",
         "typos_lsp",
         "texlab",
-        "stylua",
         "tinymist",
+        -- Formatters used by conform (lua/plugins/formatter.lua)
+        "stylua",
         "typstyle",
+        "prettier",
+        "taplo",
+        "tex-fmt",
+        "ruff",
     },
 })
 
