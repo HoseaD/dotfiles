@@ -20,6 +20,12 @@ map("t", "<C-j>", [[<C-\><C-n><C-w>j]], { desc = "Move focus to the lower window
 map("t", "<C-k>", [[<C-\><C-n><C-w>k]], { desc = "Move focus to the upper window from terminal" })
 map("t", "<C-l>", [[<C-\><C-n><C-w>l]], { desc = "Move focus to the right window from terminal" })
 
+-- Diagnostics: Neovim 0.11+ disables virtual_text by default
+vim.diagnostic.config({
+    virtual_text = true,
+    severity_sort = true,
+})
+
 -- Diagnostic keymaps
 map("n", "[d", function()
     vim.diagnostic.jump({ count = -1, float = true })
