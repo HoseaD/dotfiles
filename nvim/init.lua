@@ -16,7 +16,6 @@ vim.pack.add({
     -- Minimal UI Components
     "https://github.com/echasnovski/mini.statusline",
     "https://github.com/echasnovski/mini.indentscope",
-    "https://github.com/stevearc/dressing.nvim",
 
     -- Notifications and UI Overrides
     "https://github.com/rcarriga/nvim-notify",

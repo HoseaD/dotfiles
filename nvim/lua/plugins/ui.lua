@@ -84,15 +84,6 @@ require("notify").setup({})
 vim.notify = require("notify")
 
 -------------------------------------------------------------------------------
--- 5. UI DRESSING
+-- 5. vim.ui.select -> mini.pick (vim.ui.input uses Neovim's built-in prompt)
 -------------------------------------------------------------------------------
-require("dressing").setup({
-    input = {
-        insert_only = false,
-        border = "rounded",
-    },
-    select = {
-        -- Automatically routes vim.ui.select through your mini.pick interface!
-        backend = { "mini.pick", "builtin" },
-    },
-})
+vim.ui.select = require("mini.pick").ui_select
