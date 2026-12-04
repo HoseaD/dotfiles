@@ -3,6 +3,16 @@
 -------------------------------------------------------------------------------
 local statusline = require("mini.statusline")
 
+local prose_filetypes = {
+    tex = true,
+    plaintex = true,
+    typst = true,
+    markdown = true,
+    text = true,
+    gitcommit = true,
+    jjdescription = true,
+}
+
 statusline.setup({
     content = {
         active = function()
@@ -16,13 +26,17 @@ statusline.setup({
             local location = statusline.section_location({ trunc_width = 75 })
             local search = statusline.section_searchcount({ trunc_width = 75 })
 
-            -- Your custom word count logic!
-            local wc = vim.fn.wordcount()
+            -- Word count, only for prose: wordcount() scans the whole buffer on
+            -- every redraw, which is wasteful (and slow) for code files
             local word_count = ""
-            if vim.fn.mode() == "v" or vim.fn.mode() == "\22" then
-                word_count = wc.visual_words == 1 and wc.visual_words .. " word" or wc.visual_words .. " words"
-            else
-                word_count = wc.words .. " words"
+            if prose_filetypes[vim.bo.filetype] then
+                local wc = vim.fn.wordcount()
+                local mode = vim.fn.mode()
+                if (mode == "v" or mode == "V" or mode == "\22") and wc.visual_words then
+                    word_count = wc.visual_words == 1 and "1 word" or wc.visual_words .. " words"
+                else
+                    word_count = wc.words .. " words"
+                end
             end
 
             -- Construct the actual statusline
