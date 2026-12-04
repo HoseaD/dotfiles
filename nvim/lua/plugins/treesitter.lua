@@ -3,6 +3,7 @@
 -- 1. Install parsers (Replaces `ensure_installed` and `auto_install`)
 require("nvim-treesitter").install({
     "c",
+    "comment", -- TODO:/FIXME:/NOTE: highlighting inside comments (injected by typst, lua, rust, ...)
     "lua",
     "vim",
     "vimdoc",
