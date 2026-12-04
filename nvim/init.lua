@@ -66,7 +66,6 @@ vim.pack.add({
     "https://github.com/saecki/crates.nvim",
 
     -- Testing tools
-    "https://github.com/antoinemadec/FixCursorHold.nvim", -- Recommended by neotest
     "https://github.com/nvim-neotest/nvim-nio",
     "https://github.com/nvim-neotest/neotest", -- The test runner
     "https://github.com/andythigpen/nvim-coverage", -- The coverage visualizer
