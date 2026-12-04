@@ -37,28 +37,35 @@ vim.api.nvim_create_autocmd("FileType", {
     end,
 })
 
--- 3. Configure Treesitter Text Objects independently
+-- 3. Treesitter text objects
+-- The plugin's `main` branch ignores `keymaps` tables in setup(), so the
+-- mappings are created explicitly below.
 require("nvim-treesitter-textobjects").setup({
-    select = {
-        enable = true,
-        lookahead = true, -- Automatically jump forward to textobj
-        keymaps = {
-            ["af"] = { query = "@function.outer", desc = "Select [A]round [F]unction" },
-            ["if"] = { query = "@function.inner", desc = "Select [I]nside [F]unction" },
-            ["ac"] = { query = "@class.outer", desc = "Select [A]round [C]lass" },
-            ["ic"] = { query = "@class.inner", desc = "Select [I]nside [C]lass" },
-        },
-    },
-    move = {
-        enable = true,
-        set_jumps = true,
-        goto_next_start = {
-            ["]m"] = "@function.outer",
-            ["]]"] = "@class.outer",
-        },
-        goto_previous_start = {
-            ["[m"] = "@function.outer",
-            ["[["] = "@class.outer",
-        },
-    },
+    select = { lookahead = true }, -- Automatically jump forward to textobj
+    move = { set_jumps = true },
 })
+
+local select = require("nvim-treesitter-textobjects.select")
+local move = require("nvim-treesitter-textobjects.move")
+
+local function sel(keys, query, desc)
+    vim.keymap.set({ "x", "o" }, keys, function()
+        select.select_textobject(query, "textobjects")
+    end, { desc = desc })
+end
+
+sel("af", "@function.outer", "Select [A]round [F]unction")
+sel("if", "@function.inner", "Select [I]nside [F]unction")
+sel("ac", "@class.outer", "Select [A]round [C]lass")
+sel("ic", "@class.inner", "Select [I]nside [C]lass")
+
+local function mv(keys, fn, query, desc)
+    vim.keymap.set({ "n", "x", "o" }, keys, function()
+        move[fn](query, "textobjects")
+    end, { desc = desc })
+end
+
+mv("]m", "goto_next_start", "@function.outer", "Next function start")
+mv("[m", "goto_previous_start", "@function.outer", "Previous function start")
+mv("]]", "goto_next_start", "@class.outer", "Next class start")
+mv("[[", "goto_previous_start", "@class.outer", "Previous class start")
